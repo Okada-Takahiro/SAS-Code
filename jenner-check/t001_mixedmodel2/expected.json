@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-10T06:09:02.838393Z",
+  "_captured_run_id": "r_79378494e8f64184952671118817a07e",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.D010 has 64 observations and 5 variables.",
+    "NOTE: The data set WORK.SINCOS has 64 observations and 9 variables.",
+    "NOTE: The data set WORK.MIXED_PRED has 64 observations and 16 variables.",
+    "NOTE: PROCEDURE MIXED used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
