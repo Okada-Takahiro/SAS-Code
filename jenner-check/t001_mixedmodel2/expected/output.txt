@@ -1,0 +1,175 @@
+                                                   The Jenner System             06:08 Thursday, December 10, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.D010              Observations          64
+                          Member Type          DATA                   Variables             5
+                          Engine               PARQUET                Indexes               0
+                          Created              12/10/2026 06:08:44    Observation Length    40
+                          Last Modified        12/10/2026 06:08:44    Deleted Observations  0
+                          Protection                                  Compressed            NO
+                          Data Set Type                               Sorted                NO
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                           Engine/Host Dependent Information
+
+Data Set Page Size  8192
+Max Obs per Page    203
+Filename            /tmp/work/r_79378494e8f64184952671118817a07e/work/f24b1e54-c55c-403a-9412-a997980796b9/d010.parquet
+Release Created     1.5.138
+Host Created        LINUX
+Inode Number        11893961
+Access Permission   rw-r--r--
+File Size (bytes)   4441
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                      #    Variable                   Type    Len
+
+                                      5    Determination_Day          Num       8
+                                      2    Max_Flux_Density           Num       8
+                                      3    N1.I.A.                    Num       8
+                                      4    Number_Of_Determination    Num       8
+                                      1    t.s.                       Num       8
+
+
+                                                   The Jenner System             06:08 Thursday, December 10, 2026     2
+
+                                                  The Mixed Procedure
+                                                   Model Information                 
+
+                                   Data Set                               WORK.SINCOS
+                                   Dependent Variable                         N1.I.A.
+                                   Covariance Structure           Variance Components
+                                   Subject Effect             Number_Of_Determination
+                                   Estimation Method                               ML
+                                   Residual Variance Method                   Profile
+                                   Fixed Effects SE Method                Model-Based
+                                   Degrees of Freedom Method              Containment
+
+                                                       Dimensions            
+
+                                           Covariance Parameters            3
+                                           Columns in X                     2
+                                           Columns in Z per Subject         2
+                                           Subjects                         2
+                                           Max Obs per Subject             32
+
+                                                Number of Observations          
+
+                                       Number of Observations Read            64
+                                       Number of Observations Used            64
+                                       Number of Observations Not Used         0
+
+                                               Convergence criteria met.
+
+
+                                             Covariance Parameter Estimates                         
+
+                    Cov Parm   Subject                  Estimate  Standard Error   Z Value    Pr > Z
+                    ---------  -----------------------  --------  --------------  --------  --------
+                    Intercept  Number_Of_Determination  0.000379        0.000433      0.87    0.1910
+                    Intercept  Determination_Day        0.000707        0.000739      0.96    0.1692
+                    Residual                            0.000083        0.000015      5.52    <.0001
+
+                                                     Fit Statistics          
+
+                                           Statistic                    Value
+                                           ------------------------  --------
+                                           -2 Log Likelihood           -403.3
+                                           AIC (Smaller is Better)     -393.3
+                                           AICC (Smaller is Better)    -392.3
+                                           BIC (Smaller is Better)     -399.9
+
+                                            Estimated G Correlation Matrix                           
+
+                       Row  Effect     Number_Of_Determination  Determination_Day      Col1      Col2
+                  --------  ---------  -----------------------  -----------------  --------  --------
+                         1  Intercept  1                                           1.000000          
+                         2  Intercept                           1                            1.000000
+
+                                               Solution for Fixed Effects                         
+
+                      Effect                Estimate  Standard Error        DF   t Value  Pr > |t|
+                      --------------------  --------  --------------  --------  --------  --------
+                      Intercept               0.1206         0.02333         1      5.17    0.1217
+                      Max_Flux_Density*sin   0.02982        0.000203        60    146.63    <.0001
+
+                                             Type 3 Tests of Fixed Effects                
+
+                              Effect                  Num DF    Den DF   F Value    Pr > F
+                              --------------------  --------  --------  --------  --------
+                              Max_Flux_Density*sin         1        60  21500.41    <.0001
+
+                                                   The Jenner System             06:08 Thursday, December 10, 2026     3
+
+                                                  The Mixed Procedure
+                                                   Model Information                 
+
+                                   Data Set                               WORK.SINCOS
+                                   Dependent Variable                         N1.I.A.
+                                   Covariance Structure           Variance Components
+                                   Subject Effect             Number_Of_Determination
+                                   Estimation Method                               ML
+                                   Residual Variance Method                   Profile
+                                   Fixed Effects SE Method                Model-Based
+                                   Degrees of Freedom Method              Containment
+
+                                                       Dimensions            
+
+                                           Covariance Parameters            3
+                                           Columns in X                     3
+                                           Columns in Z per Subject         2
+                                           Subjects                         2
+                                           Max Obs per Subject             32
+
+                                                Number of Observations          
+
+                                       Number of Observations Read            64
+                                       Number of Observations Used            64
+                                       Number of Observations Not Used         0
+
+                                               Convergence criteria met.
+
+
+                                             Covariance Parameter Estimates                         
+
+                    Cov Parm   Subject                  Estimate  Standard Error   Z Value    Pr > Z
+                    ---------  -----------------------  --------  --------------  --------  --------
+                    Intercept  Number_Of_Determination  0.000381        0.000434      0.88    0.1900
+                    Intercept  Determination_Day        0.000710        0.000740      0.96    0.1688
+                    Residual                            0.000028        0.000006      4.78    <.0001
+
+                                                     Fit Statistics          
+
+                                           Statistic                    Value
+                                           ------------------------  --------
+                                           -2 Log Likelihood           -468.9
+                                           AIC (Smaller is Better)     -456.9
+                                           AICC (Smaller is Better)    -455.4
+                                           BIC (Smaller is Better)     -464.7
+
+                                            Estimated G Correlation Matrix                           
+
+                       Row  Effect     Number_Of_Determination  Determination_Day      Col1      Col2
+                  --------  ---------  -----------------------  -----------------  --------  --------
+                         1  Intercept  1                                           1.000000          
+                         2  Intercept                           1                            1.000000
+
+                                               Solution for Fixed Effects                         
+
+                      Effect                Estimate  Standard Error        DF   t Value  Pr > |t|
+                      --------------------  --------  --------------  --------  --------  --------
+                      Intercept               0.1206         0.02336         1      5.16    0.1218
+                      Max_Flux_Density*sin   0.02982        0.000119        59    251.01    <.0001
+                      cos                    0.01019        0.000939        59     10.85    <.0001
+
+                                             Type 3 Tests of Fixed Effects                
+
+                              Effect                  Num DF    Den DF   F Value    Pr > F
+                              --------------------  --------  --------  --------  --------
+                              Max_Flux_Density*sin         1        59  63005.11    <.0001
+                              cos                          1        59    117.75    <.0001

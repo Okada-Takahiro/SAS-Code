@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_mixedmodel2",
+  "source_file": "MixedModel2.sas",
+  "source_blob_sha": "7f0778ff3ab1518f9762d9317984aba623fcf71e",
+  "source_commit": "356a0e2f8a8ac7b90442fe6d9c343589b4f1585d",
+  "notes": "MixedModel2.sas from the import step through the second PROC MIXED model and its prediction plot (up to *MIXED3), unmodified; PROC IMPORT of the local CSV replaced by a 64-row datalines sample with the same column names, SAS Studio table macros stubbed in autoexec."
+}

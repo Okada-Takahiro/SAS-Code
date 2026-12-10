@@ -1,0 +1,181 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          options validvarname=any; /* PROC IMPORT in SAS Studio keeps names such as t.s. */
+NOTE: Option VALIDVARNAME changed to ANY.
+4
+5          /* SAS Studio table helpers: no-ops outside SAS Studio */
+6          %macro web_drop_table(t); %mend;
+7          %macro web_open_table(t); %mend;
+8
+9          /* small sample standing in for the CSV that PROC IMPORT read */
+10         data work.D010;
+11           infile datalines dsd truncover;
+12           input 't.s.'n Max_Flux_Density 'N1.I.A.'n Number_Of_Determination Determination_Day;
+13         datalines;
+78         ;
+79         run;
+
+NOTE: The data set WORK.D010 has 64 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+80
+81         *Import;
+82         	%web_drop_table(WORK.D010);
+83         	PROC CONTENTS DATA=WORK.D010; RUN;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+84         	%web_open_table(WORK.D010);
+85
+86
+87         *pi,sin;
+88         	data sincos; set WORK.D010;
+89         		pi=atan(1)*4;
+90         		sin = sin(2*pi*('t.s.'n/0.02));
+91         		cos = cos(2*pi*('t.s.'n/0.02));
+92         		MFD = 'Max_Flux_Density'n*0.1;
+93         	run;
+
+NOTE: There were 64 observations read from the data set WORK.D010.
+NOTE: The data set WORK.SINCOS has 64 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+94
+95
+96         *MIXED;
+97         	ods noproctitle;
+98         	ods graphics / imagemap=on;
+NOTE: ODS Graphics is ON (format=SVG).
+99
+100        	proc mixed data=WORK.SINCOS method=ml noclprint noitprint covtest plots(maxpoints=none);
+101        		class Number_Of_Determination Determination_Day;
+102        		model 'N1.I.A.'n= Max_Flux_Density*sin / solution ddfm=bw outp=work.Mixed_pred;
+103        		random Intercept / subject=Number_Of_Determination gcorr;
+104        		random intercept / subject=Determination_Day gcorr;
+105        	run;
+NOTE: The data set WORK.MIXED_PRED has 64 observations and 16 variables.
+NOTE: PROCEDURE MIXED used (Total process time):
+      real time           0.30 seconds
+      cpu time            0.27 seconds
+      
+
+106
+107
+108        ods graphics / reset width=6.4in height=4.8in imagemap;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=6.4in, height=4.8in, format=SVG).
+109
+110        proc sort data=WORK.MIXED_PRED out=_SeriesPlotTaskData;
+111        	by 't.s.'n;
+112        run;
+NOTE: There were 64 observations read from the data set WORK.MIXED_PRED.
+NOTE: The data set WORK._SERIESPLOTTASKDATA has 64 observations and 16 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+113
+114        proc sgplot data=_SeriesPlotTaskData;
+115        	series x='t.s.'n y='N1.I.A.'n /;
+116        	series x='t.s.'n y=Pred /;
+117        	xaxis grid;
+118        	yaxis grid;
+119        run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.11 seconds
+      cpu time            0.11 seconds
+      
+
+120
+121        ods graphics / reset;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (format=SVG).
+122
+123        proc datasets library=WORK noprint;
+124        	delete _SeriesPlotTaskData;
+125        	run;
+126
+127
+128        *MIXED2;
+129        	ods noproctitle;
+130        	ods graphics / imagemap=on;
+131        	proc mixed data=WORK.SINCOS method=ml noclprint noitprint covtest plots(maxpoints=none);
+NOTE: Deleting WORK._SERIESPLOTTASKDATA (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: ODS Graphics is ON (format=SVG).
+132        		class Number_Of_Determination Determination_Day;
+133        		model 'N1.I.A.'n= Max_Flux_Density*sin cos / solution ddfm=bw outp=work.Mixed_pred2;
+134        		random Intercept / subject=Number_Of_Determination gcorr;
+135        		random intercept / subject=Determination_Day gcorr;
+136        	run;
+NOTE: The data set WORK.MIXED_PRED2 has 64 observations and 16 variables.
+NOTE: PROCEDURE MIXED used (Total process time):
+      real time           0.23 seconds
+      cpu time            0.23 seconds
+      
+
+137
+138
+139        ods graphics / reset width=6.4in height=4.8in imagemap;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=6.4in, height=4.8in, format=SVG).
+140
+141        proc sort data=WORK.MIXED_PRED2 out=_SeriesPlotTaskData;
+142        	by 't.s.'n;
+143        run;
+NOTE: There were 64 observations read from the data set WORK.MIXED_PRED2.
+NOTE: The data set WORK._SERIESPLOTTASKDATA has 64 observations and 16 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+144
+145        proc sgplot data=_SeriesPlotTaskData;
+146        	series x='t.s.'n y='N1.I.A.'n /;
+147        	series x='t.s.'n y=Pred /;
+148        	xaxis grid;
+149        	yaxis grid;
+150        run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.11 seconds
+      cpu time            0.11 seconds
+      
+
+151
+152        ods graphics / reset;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (format=SVG).
+153
+154        proc datasets library=WORK noprint;
+155        	delete _SeriesPlotTaskData;
+156        	run;
+157
+158
+159
+NOTE: Deleting WORK._SERIESPLOTTASKDATA (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
